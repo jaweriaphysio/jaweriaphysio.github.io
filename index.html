@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Jaweria Zahid - Physiotherapy Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0F1419;
+            --dark-secondary: #1A1F2E;
+            --dark-tertiary: #25293A;
+            --glass-light: rgba(255, 255, 255, 0.08);
+            --glass-lighter: rgba(255, 255, 255, 0.12);
+            --accent-cyan: #06D6D6;
+            --accent-cyan-dark: #00A8A8;
+            --text-primary: #F5F5F5;
+            --text-secondary: #B0B0B0;
+            --text-tertiary: #808080;
+            --border-glass: rgba(255, 255, 255, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-cyan), transparent);
+            top: -100px;
+            right: -100px;
+            animation: float-1 15s ease-in-out infinite;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #7F5AF0, transparent);
+            bottom: 100px;
+            left: 50px;
+            animation: float-2 12s ease-in-out infinite;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #5F7EFF, transparent);
+            top: 50%;
+            right: 10%;
+            animation: float-3 18s ease-in-out infinite;
+        }
+
+        @keyframes float-1 {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-30px, 30px); }
+            50% { transform: translate(-60px, 0); }
+            75% { transform: translate(-30px, -30px); }
+        }
+
+        @keyframes float-2 {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(40px, -40px); }
+            66% { transform: translate(-20px, 40px); }
+        }
+
+        @keyframes float-3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(15, 20, 25, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-glass);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), #FF6B9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 50px;
+            margin-top: 20px;
+            gap: 60px;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-cyan), #FF6B9D, #FFB84D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: var(--text-tertiary);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--accent-cyan), #00D4D4);
+            color: #0F1419;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(6, 214, 214, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(6, 214, 214, 0.5);
+        }
+
+        .hero-image {
+            flex: 1;
+            animation: slideInRight 0.8s ease-out;
+            perspective: 1200px;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .glass-frame {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--glass-lighter), var(--glass-light));
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--text-secondary);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(6, 214, 214, 0.1), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(127, 90, 240, 0.1), transparent 50%);
+            animation: glassShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes glassShimmer {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: var(--glass-light);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: var(--glass-lighter);
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .about-image {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .image-glass-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(6, 214, 214, 0.1), rgba(127, 90, 240, 0.1));
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), transparent);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+            font-size: 16px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--glass-light), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            padding: 40px;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--accent-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            background: linear-gradient(135deg, rgba(6, 214, 214, 0.1), rgba(127, 90, 240, 0.05));
+            box-shadow: 0 20px 50px rgba(6, 214, 214, 0.2);
+        }
+
+        .service-card:hover::before {
+            opacity: 0.15;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, rgba(127, 90, 240, 0.05), transparent);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: var(--glass-light);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            padding: 35px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            background: var(--glass-lighter);
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+
+        .stars {
+            color: #FFB84D;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .contact-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            font-size: 28px;
+            color: var(--accent-cyan);
+            margin-top: 5px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .contact-value {
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--glass-light);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: var(--glass-lighter);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(6, 214, 214, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 50px;
+            border-top: 1px solid var(--border-glass);
+            background: rgba(15, 20, 25, 0.5);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Scroll Animations */
+        .scroll-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .scroll-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 25px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 80px 25px;
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .about,
+            .contact {
+                grid-template-columns: 1fr;
+                padding: 60px 25px;
+                gap: 40px;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .about-text h2,
+            .contact-content h2 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">Dr. Jaweria</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Dr. Jaweria Zahid</h1>
+            <p class="hero-subtitle">Specialist Physiotherapist</p>
+            <p class="hero-description">
+                Welcome to a new era of physiotherapy care. With over 8+ years of experience in sports rehabilitation and clinical treatment, I'm dedicated to helping you recover stronger.
+            </p>
+            <button class="cta-button">Book Appointment</button>
+        </div>
+        <div class="hero-image">
+            <div class="image-container">
+                <div class="glass-frame">
+                    🏥 Dr. Jaweria Zahid - Premium Physiotherapy Clinic
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-text">
+            <h2>About Dr. Jaweria</h2>
+            <p>
+                Dr. Jaweria Zahid is a highly qualified physiotherapist with a passion for patient-centered care and innovative treatment methodologies. Specializing in sports injury rehabilitation, musculoskeletal therapy, and post-surgical recovery.
+            </p>
+            <p>
+                With a commitment to excellence, Dr. Jaweria utilizes the latest equipment and evidence-based techniques to ensure optimal patient outcomes. Every treatment plan is tailored to individual needs for maximum effectiveness.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card scroll-fade-in">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card scroll-fade-in">
+                    <div class="stat-number">2500+</div>
+                    <div class="stat-label">Patients Treated</div>
+                </div>
+                <div class="stat-card scroll-fade-in">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                <div class="stat-card scroll-fade-in">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+            </div>
+        </div>
+        <div class="about-image">
+            <div class="image-glass-overlay">
+                💼 Professional Expertise & Certifications
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Specialized Services</h2>
+        <p class="section-subtitle">Comprehensive physiotherapy solutions for all your needs</p>
+
+        <div class="services-grid">
+            <div class="service-card scroll-fade-in">
+                <div class="service-icon">🏃</div>
+                <h3>Sports Injury Rehabilitation</h3>
+                <p>Specialized treatment for sports-related injuries with focus on safe return to performance and injury prevention strategies.</p>
+            </div>
+            <div class="service-card scroll-fade-in">
+                <div class="service-icon">🔄</div>
+                <h3>Post-Surgical Recovery</h3>
+                <p>Expert guidance through surgical recovery with evidence-based protocols to restore mobility and strength.</p>
+            </div>
+            <div class="service-card scroll-fade-in">
+                <div class="service-icon">💪</div>
+                <h3>Musculoskeletal Therapy</h3>
+                <p>Treatment for muscle, bone, and joint disorders with personalized exercise and therapeutic techniques.</p>
+            </div>
+            <div class="service-card scroll-fade-in">
+                <div class="service-icon">🧘</div>
+                <h3>Pain Management</h3>
+                <p>Comprehensive pain relief strategies using modern techniques and holistic approaches for lasting results.</p>
+            </div>
+            <div class="service-card scroll-fade-in">
+                <div class="service-icon">🦴</div>
+                <h3>Orthopedic Care</h3>
+                <p>Specialized treatment for orthopedic conditions with focus on functional recovery and mobility enhancement.</p>
+            </div>
+            <div class="service-card scroll-fade-in">
+                <div class="service-icon">🎯</div>
+                <h3>Personalized Training</h3>
+                <p>Custom exercise programs designed specifically for your condition and recovery goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">Patient Testimonials</h2>
+        <p class="section-subtitle">Real stories from satisfied patients</p>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card scroll-fade-in">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Dr. Jaweria's treatment was transformative. I recovered from my shoulder injury much faster than expected. Highly professional!"
+                </p>
+                <div class="testimonial-author">— Ahmed Khan</div>
+            </div>
+            <div class="testimonial-card scroll-fade-in">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "The personalized approach made all the difference. Dr. Jaweria explained everything and made me feel confident throughout recovery."
+                </p>
+                <div class="testimonial-author">— Fatima Ali</div>
+            </div>
+            <div class="testimonial-card scroll-fade-in">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Outstanding expertise and compassion. I'm back to my active lifestyle thanks to Dr. Jaweria's dedication and skill."
+                </p>
+                <div class="testimonial-author">— Hassan Malik</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Location</div>
+                        <div class="contact-value">Islamabad, Pakistan</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Phone</div>
+                        <div class="contact-value">+92 XXX XXXXXXX</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">jaweria@clinic.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Hours</div>
+                        <div class="contact-value">Mon-Sat: 9 AM - 7 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" required></textarea>
+            </div>
+            <button class="cta-button" type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Dr. Jaweria Zahid Physiotherapy Clinic. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission handler
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent successfully. Dr. Jaweria will get back to you soon.');
+            e.target.reset();
+        });
+
+        // Smooth navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(15, 20, 25, 0.95)';
+            } else {
+                nav.style.background = 'rgba(15, 20, 25, 0.7)';
+            }
+        });
+    </script>
+</body>
+</html>
